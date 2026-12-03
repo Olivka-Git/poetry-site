@@ -46,7 +46,7 @@
 
         poetryData.collections.forEach(col => {
             htmlContent += `
-                <a href="collection.html?colId=${col.id}" class="collection-card" style="background-image: linear-gradient(to top, rgba(15,12,27,0.9), rgba(15,12,27,0.3)), url('${col.image}');">
+                <a href="collection.html?colId=${col.id}" class="collection-card" style='background-image: linear-gradient(to top, rgba(15,12,27,0.9), rgba(15,12,27,0.3)), url("${col.image}");'>
                     <div class="card-content">
                         <div class="card-main">
                             <h3>${col.title}</h3>
@@ -59,26 +59,29 @@
         });
         htmlContent += '</div>';
 
-        htmlContent += '<h2 style="margin-top: 40px; margin-bottom: 20px;">Отдельные стихотворения</h2><div class="collections-grid">';
-        poetryData.singlePoems.forEach(poem => {
-            const art = poem.bgImage || poem.image || '';
-            const bgStyle = art
-                ? `background-image: linear-gradient(to top, rgba(15,12,27,0.9), rgba(15,12,27,0.3)), url('${art}');`
-                : `background: var(--card-bg);`;
+        const visibleSinglePoems = (poetryData.singlePoems || []).filter(p => p.id && p.title);
+        if (visibleSinglePoems.length > 0) {
+            htmlContent += '<h2 style="margin-top: 40px; margin-bottom: 20px;">Отдельные стихотворения</h2><div class="collections-grid">';
+            visibleSinglePoems.forEach(poem => {
+                const art = poem.bgImage || poem.image || '';
+                const bgStyle = art
+                    ? `background-image: linear-gradient(to top, rgba(15,12,27,0.9), rgba(15,12,27,0.3)), url("${art}");`
+                    : `background: rgba(20, 15, 30, 0.88);`;
 
-            htmlContent += `
-                <a href="poem.html?type=single&poemId=${poem.id}" class="collection-card" style="${bgStyle}">
-                    <div class="card-content">
-                        <div class="card-main">
-                            <h3>${poem.title}</h3>
-                            <p>${poem.explanation || ''}</p>
+                htmlContent += `
+                    <a href="poem.html?type=single&poemId=${poem.id}" class="collection-card" style='${bgStyle}'>
+                        <div class="card-content">
+                            <div class="card-main">
+                                <h3>${poem.title}</h3>
+                                <p>${poem.explanation || ''}</p>
+                            </div>
+                            ${poem.date ? `<span class="card-date">${poem.date}</span>` : ''}
                         </div>
-                        ${poem.date ? `<span class="card-date">${poem.date}</span>` : ''}
-                    </div>
-                </a>
-            `;
-        });
-        htmlContent += '</div>';
+                    </a>
+                `;
+            });
+            htmlContent += '</div>';
+        }
 
         contentDiv.innerHTML = htmlContent;
     </script>
