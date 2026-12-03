@@ -60,11 +60,15 @@
 
             // Функция установки фона стиха (cover + scroll)
             function updatePoemBackground(theme) {
-                if (parentCollection && parentCollection.image) {
+                const bgArt = (targetPoem && (targetPoem.image || targetPoem.bgImage))
+                    || (parentCollection && parentCollection.image)
+                    || '';
+
+                if (bgArt) {
                     if (theme === 'dark') {
-                        document.body.style.backgroundImage = `linear-gradient(rgba(13, 9, 20, 0.85), rgba(13, 9, 20, 0.92)), url('${parentCollection.image}')`;
+                        document.body.style.backgroundImage = `linear-gradient(rgba(13, 9, 20, 0.85), rgba(13, 9, 20, 0.92)), url('${bgArt}')`;
                     } else {
-                        document.body.style.backgroundImage = `linear-gradient(rgba(20, 15, 30, 0.90), rgba(20, 15, 30, 0.95)), url('${parentCollection.image}')`;
+                        document.body.style.backgroundImage = `linear-gradient(rgba(20, 15, 30, 0.90), rgba(20, 15, 30, 0.95)), url('${bgArt}')`;
                         document.documentElement.style.setProperty('--text-color', '#e4e1ed');
                         document.documentElement.style.setProperty('--muted-color', '#9c95b0');
                         document.documentElement.style.setProperty('--card-bg', 'rgba(26, 20, 38, 0.75)');
