@@ -59,16 +59,26 @@
         });
         htmlContent += '</div>';
 
-        htmlContent += '<h2 style="margin-top: 40px; margin-bottom: 20px;">Отдельные стихотворения</h2><ul class="poem-list">';
+        htmlContent += '<h2 style="margin-top: 40px; margin-bottom: 20px;">Отдельные стихотворения</h2><div class="collections-grid">';
         poetryData.singlePoems.forEach(poem => {
+            const art = poem.bgImage || poem.image || '';
+            const bgStyle = art
+                ? `background-image: linear-gradient(to top, rgba(15,12,27,0.9), rgba(15,12,27,0.3)), url('${art}');`
+                : `background: var(--card-bg);`;
+
             htmlContent += `
-                <li>
-                    <a href="poem.html?type=single&poemId=${poem.id}">${poem.title}</a>
-                    <span style="font-size: 0.85rem; color: var(--muted-color); float: right;">${poem.date}</span>
-                </li>
+                <a href="poem.html?type=single&poemId=${poem.id}" class="collection-card" style="${bgStyle}">
+                    <div class="card-content">
+                        <div class="card-main">
+                            <h3>${poem.title}</h3>
+                            <p>${poem.explanation || ''}</p>
+                        </div>
+                        ${poem.date ? `<span class="card-date">${poem.date}</span>` : ''}
+                    </div>
+                </a>
             `;
         });
-        htmlContent += '</ul>';
+        htmlContent += '</div>';
 
         contentDiv.innerHTML = htmlContent;
     </script>
