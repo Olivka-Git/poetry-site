@@ -4,6 +4,7 @@ const poetryData = {
     singlePoems: [
         {
             id: "Solostih_01",
+			image: "images/Solostih_01.jpg",
             title: "Без конкретики ",
             date: "01.12.2026",
             text: `Что такое немая совесть?
@@ -31,7 +32,6 @@ const poetryData = {
 Этот стих я писал без конкретики,
 Лишь затем, чтоб папирус ожи‌л...`,
 			explanation: "",
-            image: "Solostih_01.jpg"
         }
     ],
 
