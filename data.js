@@ -79,22 +79,6 @@ const poetryData = {
 Лишь тишине дано звучать.`,
 			explanation: "",
         },
-		{
-            id: "Solostih_03",
-			image: "images/Solostih_03.jpg",
-            title: " ",
-            date: "",
-            text: ``,
-			explanation: "",
-        },
-		{
-            id: "Solostih_04",
-			image: "images/Solostih_04.jpg",
-            title: " ",
-            date: "",
-            text: ``,
-			explanation: "",
-        }
     ],
 
     // Сборники стихов
