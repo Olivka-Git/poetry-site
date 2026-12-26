@@ -81,7 +81,13 @@
                 });
             } else {
                 document.getElementById('colTitle').textContent = 'Сборник не найден';
-                document.getElementById('colDesc').innerHTML = `<span style="color: #ff6b6b;">Сборник с id "<b>${colId}</b>" не найден в data.js.</span>`;
+                // Значение из адреса выводим только как обычный текст
+                const notFound = document.createElement('span');
+                notFound.style.color = '#ff6b6b';
+                const idText = document.createElement('b');
+                idText.textContent = colId;
+                notFound.append('Сборник с id "', idText, '" не найден в data.js.');
+                document.getElementById('colDesc').replaceChildren(notFound);
             }
 
             toggleBtn.addEventListener('click', () => {
@@ -96,7 +102,10 @@
 
         } catch (error) {
             document.getElementById('colTitle').textContent = 'Ошибка загрузки';
-            document.getElementById('colDesc').innerHTML = `<span style="color: #ff6b6b;">Ошибка: ${error.message}</span>`;
+            const message = document.createElement('span');
+            message.style.color = '#ff6b6b';
+            message.textContent = `Ошибка: ${error.message}`;
+            document.getElementById('colDesc').replaceChildren(message);
             console.error(error);
         }
     </script>
