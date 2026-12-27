@@ -6,6 +6,7 @@
     <title>Чтение стихотворения</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <script src="theme.js"></script>
 </head>
 <body>
 
@@ -45,12 +46,12 @@
             const backLink = document.getElementById('backLink');
 
             if (type === 'single') {
-                targetPoem = poetryData.singlePoems.find(p => p.id === poemId);
+                targetPoem = (poetryData.singlePoems || []).find(p => p.id === poemId);
                 backLink.href = 'index.html'; // Отдельные стихи ведут на главную
             } else if (type === 'collection') {
-                parentCollection = poetryData.collections.find(c => c.id === colId);
+                parentCollection = (poetryData.collections || []).find(c => c.id === colId);
                 if (parentCollection) {
-                    targetPoem = parentCollection.poems.find(p => p.id === poemId);
+                    targetPoem = (parentCollection.poems || []).find(p => p.id === poemId);
                     // Стих из сборника ведет обратно в этот же сборник!
                     backLink.href = `collection.html?colId=${parentCollection.id}`;
                 } else {
@@ -58,45 +59,15 @@
                 }
             }
 
-            // Функция установки фона стиха (cover + scroll)
-            function updatePoemBackground(theme) {
-                const bgArt = (targetPoem && (targetPoem.image || targetPoem.bgImage))
-                    || (parentCollection && parentCollection.image)
-                    || '';
+            // Фон из картинки. Затемнение и цвета для обеих тем заданы в style.css
+            const bgArt = (targetPoem && (targetPoem.image || targetPoem.bgImage))
+                || (parentCollection && parentCollection.image)
+                || '';
 
-                if (bgArt) {
-                    if (theme === 'dark') {
-                        document.body.style.backgroundImage = `linear-gradient(rgba(13, 9, 20, 0.85), rgba(13, 9, 20, 0.92)), url('${bgArt}')`;
-                    } else {
-                        document.body.style.backgroundImage = `linear-gradient(rgba(20, 15, 30, 0.90), rgba(20, 15, 30, 0.95)), url('${bgArt}')`;
-                        document.documentElement.style.setProperty('--text-color', '#e4e1ed');
-                        document.documentElement.style.setProperty('--muted-color', '#9c95b0');
-                        document.documentElement.style.setProperty('--card-bg', 'rgba(26, 20, 38, 0.75)');
-                        document.documentElement.style.setProperty('--border-color', '#2e2440');
-                    }
-                    document.body.style.backgroundSize = 'cover';
-                    document.body.style.backgroundRepeat = 'no-repeat';
-                    document.body.style.backgroundPosition = 'center top';
-                    document.body.style.backgroundAttachment = 'scroll';
-                }
+            if (bgArt) {
+                document.documentElement.classList.add('has-art', 'poem-page');
+                document.body.style.backgroundImage = `linear-gradient(var(--art-top), var(--art-bottom)), url('${bgArt}')`;
             }
-
-            const toggleBtn = document.getElementById('themeToggle');
-            const currentTheme = localStorage.getItem('theme') || 'light';
-            document.documentElement.setAttribute('data-theme', currentTheme);
-            toggleBtn.textContent = currentTheme === 'dark' ? '☀️ День' : '🌙 Ночь';
-            
-            updatePoemBackground(currentTheme);
-
-            toggleBtn.addEventListener('click', () => {
-                let theme = document.documentElement.getAttribute('data-theme');
-                let newTheme = theme === 'dark' ? 'light' : 'dark';
-                document.documentElement.setAttribute('data-theme', newTheme);
-                localStorage.setItem('theme', newTheme);
-                toggleBtn.textContent = newTheme === 'dark' ? '☀️ День' : '🌙 Ночь';
-                updatePoemBackground(newTheme);
-                location.reload();
-            });
 
             if (targetPoem) {
                 document.title = targetPoem.title;

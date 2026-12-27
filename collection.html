@@ -6,6 +6,7 @@
     <title>Сборник</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <script src="theme.js"></script>
 </head>
 <body>
 
@@ -36,41 +37,21 @@
 
             const params = new URLSearchParams(window.location.search);
             const colId = params.get('colId');
-            const collection = poetryData.collections.find(c => c.id === colId);
+            const collection = (poetryData.collections || []).find(c => c.id === colId);
 
-            // Функция установки фона (cover заполняет всю ширину без пустот, scroll позволяет крутить колесиком)
-            function updatePageBackground(theme) {
-                if (collection && collection.image) {
-                    if (theme === 'dark') {
-                        document.body.style.backgroundImage = `linear-gradient(rgba(13, 9, 20, 0.85), rgba(13, 9, 20, 0.92)), url('${collection.image}')`;
-                    } else {
-                        document.body.style.backgroundImage = `linear-gradient(rgba(20, 15, 30, 0.88), rgba(20, 15, 30, 0.94)), url('${collection.image}')`;
-                        document.documentElement.style.setProperty('--text-color', '#e4e1ed');
-                        document.documentElement.style.setProperty('--muted-color', '#9c95b0');
-                        document.documentElement.style.setProperty('--card-bg', 'rgba(26, 20, 38, 0.75)');
-                        document.documentElement.style.setProperty('--border-color', '#2e2440');
-                    }
-                    document.body.style.backgroundSize = 'cover';
-                    document.body.style.backgroundRepeat = 'no-repeat';
-                    document.body.style.backgroundPosition = 'center top';
-                    document.body.style.backgroundAttachment = 'scroll';
-                }
+            // Фон из картинки. Затемнение и цвета для обеих тем заданы в style.css
+            if (collection && collection.image) {
+                document.documentElement.classList.add('has-art');
+                document.body.style.backgroundImage = `linear-gradient(var(--art-top), var(--art-bottom)), url('${collection.image}')`;
             }
-
-            const toggleBtn = document.getElementById('themeToggle');
-            const currentTheme = localStorage.getItem('theme') || 'light';
-            document.documentElement.setAttribute('data-theme', currentTheme);
-            toggleBtn.textContent = currentTheme === 'dark' ? '☀️ День' : '🌙 Ночь';
 
             if (collection) {
                 document.title = collection.title;
                 document.getElementById('colTitle').textContent = collection.title;
                 document.getElementById('colDesc').textContent = collection.description || '';
 
-                updatePageBackground(currentTheme);
-
                 const listEl = document.getElementById('colPoemsList');
-                collection.poems.forEach(poem => {
+                (collection.poems || []).forEach(poem => {
                     listEl.innerHTML += `
                         <li>
                             <a href="poem.html?type=collection&colId=${collection.id}&poemId=${poem.id}" style="font-size: 1.1rem;">
@@ -89,16 +70,6 @@
                 notFound.append('Сборник с id "', idText, '" не найден в data.js.');
                 document.getElementById('colDesc').replaceChildren(notFound);
             }
-
-            toggleBtn.addEventListener('click', () => {
-                let theme = document.documentElement.getAttribute('data-theme');
-                let newTheme = theme === 'dark' ? 'light' : 'dark';
-                document.documentElement.setAttribute('data-theme', newTheme);
-                localStorage.setItem('theme', newTheme);
-                toggleBtn.textContent = newTheme === 'dark' ? '☀️ День' : '🌙 Ночь';
-                updatePageBackground(newTheme);
-                location.reload();
-            });
 
         } catch (error) {
             document.getElementById('colTitle').textContent = 'Ошибка загрузки';

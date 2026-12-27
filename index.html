@@ -30,48 +30,60 @@
     <script>
         const contentDiv = document.getElementById('content');
 
-        let htmlContent = '<h2 style="margin-bottom: 20px;">Сборники стихов</h2><div class="collections-grid">';
+        try {
+            if (typeof poetryData === 'undefined') {
+                throw new Error('Файл data.js не загружен или содержит ошибку');
+            }
 
-        poetryData.collections.forEach(col => {
-            htmlContent += `
-                <a href="collection.html?colId=${col.id}" class="collection-card" style='background-image: linear-gradient(to top, rgba(15,12,27,0.9), rgba(15,12,27,0.3)), url("${col.image}");'>
-                    <div class="card-content">
-                        <div class="card-main">
-                            <h3>${col.title}</h3>
-                            <p>${col.description || ''}</p>
-                        </div>
-                        ${col.date ? `<span class="card-date">${col.date}</span>` : ''}
-                    </div>
-                </a>
-            `;
-        });
-        htmlContent += '</div>';
+            let htmlContent = '<h2 style="margin-bottom: 20px;">Сборники стихов</h2><div class="collections-grid">';
 
-        const visibleSinglePoems = (poetryData.singlePoems || []).filter(p => p.id && p.title);
-        if (visibleSinglePoems.length > 0) {
-            htmlContent += '<h2 style="margin-top: 40px; margin-bottom: 20px;">Отдельные стихотворения</h2><div class="collections-grid">';
-            visibleSinglePoems.forEach(poem => {
-                const art = poem.bgImage || poem.image || '';
-                const bgStyle = art
-                    ? `background-image: linear-gradient(to top, rgba(15,12,27,0.9), rgba(15,12,27,0.3)), url("${art}");`
-                    : `background: rgba(20, 15, 30, 0.88);`;
-
+            (poetryData.collections || []).forEach(col => {
                 htmlContent += `
-                    <a href="poem.html?type=single&poemId=${poem.id}" class="collection-card" style='${bgStyle}'>
+                    <a href="collection.html?colId=${col.id}" class="collection-card" style='background-image: linear-gradient(to top, rgba(15,12,27,0.9), rgba(15,12,27,0.3)), url("${col.image}");'>
                         <div class="card-content">
                             <div class="card-main">
-                                <h3>${poem.title}</h3>
-                                <p>${poem.explanation || ''}</p>
+                                <h3>${col.title}</h3>
+                                <p>${col.description || ''}</p>
                             </div>
-                            ${poem.date ? `<span class="card-date">${poem.date}</span>` : ''}
+                            ${col.date ? `<span class="card-date">${col.date}</span>` : ''}
                         </div>
                     </a>
                 `;
             });
             htmlContent += '</div>';
-        }
 
-        contentDiv.innerHTML = htmlContent;
+            const visibleSinglePoems = (poetryData.singlePoems || []).filter(p => p.id && p.title);
+            if (visibleSinglePoems.length > 0) {
+                htmlContent += '<h2 style="margin-top: 40px; margin-bottom: 20px;">Отдельные стихотворения</h2><div class="collections-grid">';
+                visibleSinglePoems.forEach(poem => {
+                    const art = poem.bgImage || poem.image || '';
+                    const bgStyle = art
+                        ? `background-image: linear-gradient(to top, rgba(15,12,27,0.9), rgba(15,12,27,0.3)), url("${art}");`
+                        : `background: rgba(20, 15, 30, 0.88);`;
+
+                    htmlContent += `
+                        <a href="poem.html?type=single&poemId=${poem.id}" class="collection-card" style='${bgStyle}'>
+                            <div class="card-content">
+                                <div class="card-main">
+                                    <h3>${poem.title}</h3>
+                                    <p>${poem.explanation || ''}</p>
+                                </div>
+                                ${poem.date ? `<span class="card-date">${poem.date}</span>` : ''}
+                            </div>
+                        </a>
+                    `;
+                });
+                htmlContent += '</div>';
+            }
+
+            contentDiv.innerHTML = htmlContent;
+        } catch (error) {
+            const message = document.createElement('p');
+            message.style.color = '#ff6b6b';
+            message.textContent = `Ошибка загрузки: ${error.message}`;
+            contentDiv.replaceChildren(message);
+            console.error(error);
+        }
     </script>
 </body>
 </html>
