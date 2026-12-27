@@ -6,6 +6,7 @@
     <title>Поэзия</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <script src="theme.js"></script>
 </head>
 <body>
 
@@ -27,19 +28,6 @@
 
     <script src="data.js"></script>
     <script>
-        const toggleBtn = document.getElementById('themeToggle');
-        const currentTheme = localStorage.getItem('theme') || 'light';
-        document.documentElement.setAttribute('data-theme', currentTheme);
-        toggleBtn.textContent = currentTheme === 'dark' ? '☀️ День' : '🌙 Ночь';
-
-        toggleBtn.addEventListener('click', () => {
-            let theme = document.documentElement.getAttribute('data-theme');
-            let newTheme = theme === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            toggleBtn.textContent = newTheme === 'dark' ? '☀️ День' : '🌙 Ночь';
-        });
-
         const contentDiv = document.getElementById('content');
 
         let htmlContent = '<h2 style="margin-bottom: 20px;">Сборники стихов</h2><div class="collections-grid">';

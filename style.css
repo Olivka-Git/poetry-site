@@ -225,3 +225,31 @@ button.theme-toggle:hover {
     white-space: nowrap;
     flex-shrink: 0;
 }
+
+/* Страницы с картинкой на фоне: тёмное оформление в обеих темах */
+:root.has-art {
+    --text-color: #e4e1ed;
+    --accent-color: #a29bfe;
+    --muted-color: #9c95b0;
+    --card-bg: rgba(26, 20, 38, 0.75);
+    --border-color: #2e2440;
+    --art-top: rgba(20, 15, 30, 0.88);
+    --art-bottom: rgba(20, 15, 30, 0.94);
+}
+
+:root.has-art.poem-page {
+    --art-top: rgba(20, 15, 30, 0.90);
+    --art-bottom: rgba(20, 15, 30, 0.95);
+}
+
+:root.has-art[data-theme="dark"] {
+    --art-top: rgba(13, 9, 20, 0.85);
+    --art-bottom: rgba(13, 9, 20, 0.92);
+}
+
+:root.has-art body {
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-attachment: scroll;
+}
