@@ -253,3 +253,69 @@ button.theme-toggle:hover {
     background-position: center top;
     background-attachment: scroll;
 }
+
+/* Кнопка темы не переносится и не сжимается */
+header {
+    gap: 12px;
+}
+
+header h1,
+.author-block,
+.author-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.author-avatar,
+button.theme-toggle {
+    flex-shrink: 0;
+}
+
+button.theme-toggle {
+    white-space: nowrap;
+}
+
+/* Телефоны */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.6rem;
+    }
+
+    /* Карточка растёт, если название не помещается */
+    .collection-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        height: auto;
+        min-height: 140px;
+    }
+
+    .card-content {
+        position: static;
+    }
+
+    .card-content h3 {
+        font-size: 1.15rem;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Самые узкие экраны: уменьшаем шапку главной */
+@media (max-width: 360px) {
+    .author-block {
+        gap: 10px;
+    }
+
+    .author-avatar {
+        width: 50px;
+        height: 50px;
+    }
+
+    .author-block .author-name {
+        font-size: 1.25rem;
+    }
+
+    button.theme-toggle {
+        padding: 6px 10px;
+    }
+}
